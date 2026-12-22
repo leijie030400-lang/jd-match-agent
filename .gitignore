@@ -1,0 +1,15 @@
+# 绝对不能上传的密钥文件！
+.env
+
+# Python 运行缓存
+__pycache__/
+*.pyc
+
+# 用户在网页上临时上传的简历/JD（防止泄露隐私）
+data/uploads/*
+!data/uploads/.gitkeep
+
+# 虚拟环境与编辑器配置
+.venv/
+venv/
+.vscode/
