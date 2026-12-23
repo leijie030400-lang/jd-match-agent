@@ -21,3 +21,41 @@ flowchart LR
     D --> B
     B -->|实时回调 on_step| A
     B -->|输出 Markdown 报告| A
+```
+
+## 🚀 快速开始
+
+```bash
+git clone https://github.com/leijie030400-lang/jd-match-agent.git
+cd jd-match-agent
+pip install -r requirements.txt
+copy .env.example .env
+```
+
+在 `.env` 中填入 DeepSeek API Key：
+
+```env
+API_KEY=your_deepseek_api_key_here
+```
+
+启动 Web 界面：
+
+```bash
+streamlit run app.py
+```
+
+## 📁 项目结构
+
+```text
+jd-match-agent/
+├── app.py              # Streamlit 前端：上传简历与 JD、展示轨迹并导出报告
+├── requirements.txt    # 依赖
+├── .env.example        # 环境变量模板（API_KEY）
+├── core/
+│   ├── agent.py        # ReAct 调度引擎
+│   ├── tools.py        # 文档解析与本地 RAG 检索工具
+│   └── config.py       # 模型、路径与运行参数
+└── data/
+    ├── chroma_db/      # ChromaDB 向量库（评分标准）
+    └── uploads/        # 网页上传的临时文件（已 gitignore）
+```
